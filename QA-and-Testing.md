@@ -5,10 +5,12 @@
 The fastest local loop, run from the overlay root on the Gentoo test VM:
 
 ```bash
-pkgcheck scan                        # full overlay scan, uses scripts/pkgcheck.conf
-pkgdev manifest                      # manifest integrity
-python3 scripts/simple-qa-check.py   # wraps pkgcheck/pkgdev, degrades gracefully if missing
+pkgcheck scan --config scripts/pkgcheck.conf   # full overlay scan with the overlay's settings
+pkgdev manifest                                # manifest integrity
+python3 scripts/simple-qa-check.py             # wraps pkgcheck/pkgdev, degrades gracefully if missing
 ```
+
+Plain `pkgcheck scan` with no `--config` ignores `scripts/pkgcheck.conf` (it's not the standard `metadata/pkgcheck.conf` location pkgcheck auto-discovers) and will scan with default settings — including the `RequiredUseDefaults`/`RedundantVersion` checks this overlay deliberately disables (see below). `simple-qa-check.py` finds `scripts/pkgcheck.conf` on its own (it searches its own directory, the parent directory, and the cwd), so it doesn't need `--config` passed explicitly.
 
 `simple-qa-check.py` auto-detects available tools (`pkgcheck`, `pkgdev`, `emerge`) and produces the same HTML/Markdown report format CI does — useful to preview what a PR comment will look like.
 
@@ -23,8 +25,10 @@ python3 scripts/test-qa-pipeline.py --fallback     # fall back to simple-qa-chec
 ## Manifest / metadata maintenance
 
 ```bash
-./scripts/digests_and_cache.sh   # regenerate Manifests + metadata cache repo-wide
+./scripts/digests_and_cache.sh   # runs `ebuild <file> manifest` for every ebuild, repo-wide
 ```
+
+Despite the name, it currently only regenerates `Manifest` files (`ebuild <file> manifest` per package directory) — the `egencache` metadata-cache step is present in the script but commented out.
 
 Run this after bulk changes that touch many packages' Manifests (e.g. after a "drop old version" cleanup pass — see [[Release Workflow]]).
 

@@ -27,7 +27,7 @@ Every release bump goes through a feature branch + PR — never commit a release
 
 ## 4. Resolve any failures
 
-See [[Bumping Ebuilds]] for the retry loop (undo the half-generated ebuild, reproduce with `ebuild ... prepare/compile/install`, diff against the previous version and against `-9999`, re-run the script for just that package).
+See [[Bumping Ebuilds]] for the retry loop (reproduce with `ebuild ... prepare/compile/install`, diff against the previous version and against `-9999`, re-run the script with `-p <pkg>` for just that package — there's no resume mode, so a bare re-run reprocesses everything).
 
 ## 5. Check upstream for changes the script won't catch
 
@@ -62,7 +62,7 @@ The overlay keeps the current and previous tagged version around; once the new v
 
 ```bash
 find -iname "*<version-2>*.ebuild" -delete
-./scripts/digests_and_cache.sh   # regenerates manifests, removing the now-unused tarball hash lines
+./scripts/digests_and_cache.sh   # re-runs `ebuild manifest` for every package, dropping the now-unreferenced tarball hash lines
 git commit -a -m "drop <version-2>"
 ```
 

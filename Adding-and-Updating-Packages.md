@@ -55,4 +55,4 @@ These are usually batched into a feature branch (`git switch -c feature/util-bum
 ./scripts/check_cosmic_utils_versions.sh new-only        # packages not yet in the overlay
 ```
 
-Set `GITHUB_TOKEN` in the environment to raise the GitHub API rate limit from 60/hr to 5000/hr — useful when checking all 38+ tracked packages at once.
+Rate limit is 60/hr unauthenticated, 5000/hr with a token — the script picks up `gh auth login`'s token from `~/.config/gh/hosts.yml` automatically if present, otherwise set `GITHUB_TOKEN` yourself. Worth having for a full run against 38+ tracked packages.

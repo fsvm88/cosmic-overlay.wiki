@@ -22,13 +22,13 @@ cosmic-overlay/
 
 ## Eclasses
 
-All COSMIC packages inherit shared logic from `eclass/`:
+Every COSMIC package ebuild inherits exactly one of two top-level eclasses, which both in turn `inherit cosmic-common` (plus `cargo`, `xdg`, `llvm-r1`):
 
-- **`cosmic-common.eclass`** — common helpers shared by both live and tagged ebuilds (install helpers like `cosmic-common_install_metainfo`, target dir handling, etc).
-- **`cosmic-de-r2.eclass`** — the main eclass tagged/versioned COSMIC ebuilds inherit: Rust build profile handling (`RUST_MIN_VER`), USE flags, cargo invocation.
-- **`cosmic-live.eclass`** — equivalent logic specialized for `-9999` live ebuilds tracking upstream `master`.
+- **`cosmic-de-r2.eclass`** — for tagged/versioned ebuilds. Rust build profile handling (`RUST_MIN_VER`), USE flags, cargo invocation.
+- **`cosmic-live.eclass`** — the same, for `-9999` live ebuilds tracking upstream `master`; additionally inherits `git-r3`.
+- **`cosmic-common.eclass`** — shared helpers both of the above pull in (install helpers like `cosmic-common_install_metainfo`, target dir handling, etc). Not inherited directly by package ebuilds.
 
-Because nearly every package in `cosmic-base` inherits one of these, an eclass change has repo-wide blast radius — see the eclass note in [[Maintainer Guide]].
+Because nearly every package in `cosmic-base` inherits one of these (directly `inherit cosmic-de-r2` or `inherit cosmic-live`, both usually combined with `desktop` and sometimes `systemd`/`pam`/`tmpfiles`), an eclass change has repo-wide blast radius — see the eclass note in [[Maintainer Guide]].
 
 ### USE flags (from the eclass)
 

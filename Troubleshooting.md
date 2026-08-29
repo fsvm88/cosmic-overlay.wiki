@@ -26,7 +26,7 @@ sed -i -e 's:cosmic-de-r2_target_dir:cosmic-common_target_dir:' */*/*-<version>.
 `pkgcheck scan` is a static check — it won't catch a variable that's syntactically valid but semantically wrong (e.g. a leftover reference from a copy-pasted ebuild pointing at the wrong package's build dir). The only reliable catch is actually running the affected phases:
 
 ```bash
-ebuild <pkg>-<version>.ebuild clean prepare
+ebuild <pkg>-<version>.ebuild clean unpack prepare
 ebuild <pkg>-<version>.ebuild compile
 ebuild <pkg>-<version>.ebuild install
 ```
@@ -35,10 +35,12 @@ For packages known to be copy-paste-derived from a sibling (see [[Adding and Upd
 
 ## Leftover temp directories eating disk
 
-The bump script keeps its temp working directories by default (for resume support). If a VM run leaves several around:
+The bump script keeps its temp working directory by default purely so you can inspect it after a run — there's no resume mode that depends on it (see [[Bumping Ebuilds]]). If a VM has several left over:
 
 ```bash
 rm -rf /var/tmp/cosmic-bump.*
+# or, for the current version's run specifically:
+./scripts/bump_and_qa_ebuild.sh epoch-<version> --clean-temp
 ```
 
 The script uses `/var/tmp` rather than `/tmp` specifically to avoid tmpfs-backed `/tmp` running out of space during vendoring — don't override `TMPDIR` to point back at `/tmp` on constrained VMs.
