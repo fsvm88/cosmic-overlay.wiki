@@ -2,6 +2,8 @@
 
 `scripts/bump_and_qa_ebuild.sh` is the tool for moving COSMIC packages to a new `cosmic-epoch` tag. It discovers packages by directory name (`cosmic-*`, plus `xdg-desktop-portal-cosmic` and `pop-launcher`) under `cosmic-base/`, so `dev-lang/dart` and other non-COSMIC toolchain packages are out of scope for it — see [[Adding and Updating Packages]] for those.
 
+**Requires an authenticated GitHub CLI (`gh auth login`) and network access to GitHub, unconditionally** — even for `-n`/`--dry-run` or `--no-upload` runs. The startup checks (`gh` in `PATH`, `gh auth status`, a live `gh api` reachability check against `COSMIC_OVERLAY_REPO`) run before any flag-specific logic and will hard-fail the script if they don't pass. `--no-upload` only skips the later `gh release create`/`upload` calls, not these startup checks.
+
 **There is no resume mode.** A run without `-p` reprocesses every discovered package from scratch every time — it does not skip packages a previous run already completed. In practice this means: run it once for the whole set, then use `-p <pkg>` to retry only the packages that failed (see below), never a bare re-run to "continue".
 
 ## Basic usage
