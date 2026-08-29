@@ -17,3 +17,10 @@ Main entry point for day-to-day overlay maintenance. Start here, then drill into
 - **Eclass changes are high blast-radius.** `cosmic-de-r2.eclass` / `cosmic-live.eclass` are inherited by nearly every package in `cosmic-base` — see [[Architecture]]. Test against a handful of representative packages (a GUI app, a daemon, a meta-package) before assuming a change is safe.
 - **Prefer the automation, but don't fight it.** `bump_and_qa_ebuild.sh` handles the common path end to end; when a package needs something the script doesn't support (a manual patch, a one-off ebuild tweak), drop to manual `ebuild ... prepare/compile/install` commands for that package, then re-run the script with `-p <pkg>` for just that one. There's no resume mode — a bare re-run reprocesses everything, so always retry with `-p`.
 - **Touching `IUSE` means touching `metadata.xml` too.** Adding, renaming, or removing a USE flag on a package requires a matching update to that package's `<use>` block in `metadata.xml` — `pkgcheck` will flag a mismatch, but check it yourself rather than relying on CI to catch it.
+
+## Community
+
+Join the COSMIC Mattermost (`chat.pop-os.org`) to stay in touch with upstream COSMIC developers and other distro maintainers:
+
+- [`#cosmic-epoch`](https://chat.pop-os.org/pop-os/channels/cosmic-epoch) — general COSMIC development
+- [`#cosmic-distro-maintainers`](https://chat.pop-os.org/pop-os/channels/cosmic-distro-maintainers) — especially useful: distro packagers comparing notes, early word on upstream breaking changes, and a place to ask before assuming an issue is overlay-specific
